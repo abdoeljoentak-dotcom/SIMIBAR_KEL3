@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Inventaris Barang</title>
+
+    <style>
+        h1 {
+            text-align: center;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+            background-image: url("school1.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center 50px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 5px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        nav {
+            background-color: #05486f;
+            padding: 10px;
+            text-align: center;
+            border-radius: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #09e440;
+        }
+
+        main {
+            padding: 30px;
+            text-align: center;
+            flex: 1;
+        }
+
+        h2 {
+            font-size: xx-large;
+            color: #01682e;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            margin-top: 5px;
+        }
+
+        table {
+                width: 70%;
+                margin: 20px auto;
+                margin-top: 10px;
+                border-collapse: collapse;
+                background: rgba(255,255,255,0.95);
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+            th {
+                background-color: #2c3e50;
+                color: white;
+                padding: 12px;
+                text-align: center;
+        }
+
+        
+            td {
+                padding: 10px;
+                text-align: center;
+        }
+
+            td:nth-child(3) { text-align: left; }
+
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+        }
+
+            tr:hover {
+                background-color: #d6eaf8;
+                transition: 0.3s;
+        }
+
+        .inventaris {
+            width: 25%;
+            padding: -50px;
+
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);     
+
+            border-radius: 30px;
+
+            text-align: left;
+            color: #0a3d3d;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            font-size: 8px;
+                text-align: center;
+                margin-top: 450px;
+        }
+    </style>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet"> 
+    </head>
+
+<body>
+<header>
+    <h1>SISTEM MANAJEMEN INVENTARISASI BARANG SMA ANGKASA JAYA</h1>
+</header>
+
+<nav>
+    <a href="center.html">Home</a> |
+    <a href="input.html">Input Barang</a> |
+    <a href="data.html">Monitoring</a>
+</nav>
+<hr>
+    <div class="inventaris">
+    <h2>Data Inventaris Barang</h2>
+    </div>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+                <tr>
+                    <th style="width: 5%">No.</th>
+                    <th style="width: 10%">Kode Barang</th>
+                    <th style="width: 30%">Nama Barang</th>
+                    <th style="width: 10%">Jumlah Barang</th>
+                </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+<script>
+function tampilkanInventaris() {
+    let data = JSON.parse(localStorage.getItem("inventaris")) || [];
+
+    let hasil = {};
+
+    data.forEach(item => {
+        if (!hasil[item.kode]) {
+            hasil[item.kode] = {
+                nama: item.nama,
+                total: 0
+            };
+        }
+
+        hasil[item.kode].total += parseInt(item.jumlah);
+    });
+
+    let tabel = document.querySelector("tbody");
+    tabel.innerHTML = "";
+
+    let no = 1;
+
+    for (let kode in hasil) {
+        tabel.innerHTML += `
+            <tr>
+                <td>${no++}</td>
+                <td>${kode}</td>
+                <td>${hasil[kode].nama}</td>
+                <td>${hasil[kode].total}</td>
+            </tr>
+        `;
+    }
+}
+
+tampilkanInventaris();
+</script>
+
+    <footer>
+        <p>@SMA ANGKASA JAYA</p>
+    </footer>
+
+</body>
+</html>

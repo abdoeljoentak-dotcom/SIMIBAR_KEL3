@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+    
+    <head>
+        <meta charset="UTF-8">
+        <title>Login</title>
+
+        <style>
+            h1 {
+                color: #00cfff;
+                font-family: 'Fredoka', sans-serif;
+                margin-top: -10px;
+            }
+
+            body{
+                margin:0;
+                padding:0;
+                font-family: 'Fredoka', sans-serif;
+                background-image: url("school.jpg");
+                background-size: cover;
+                background-position: center;
+                height:100vh;
+
+                display:flex;
+                flex-direction: column;
+                justify-content:center;
+                align-items:center;
+            }
+
+            .container{
+                width:350px;
+                background: rgba(255,255,255,0.15);
+                backdrop-filter: blur(10px);
+                margin-top: -20px;
+                padding:40px;
+                border-radius:20px;
+
+                text-align:center;
+
+                box-shadow:0 8px 20px rgba(0,0,0,0.3)
+            }
+
+            .container img{
+                width:120px;
+                margin-bottom:15px;
+            }
+
+            .container h1{
+                color:white;
+                margin-bottom:10px;
+            }
+
+            .container p{
+                color:white;
+                font-size:14px;
+                margin-bottom:25px;
+            }
+
+            .input-box{
+                width:100%;
+                margin-bottom:15px;
+            }
+
+            .input-box input{
+                width:100%;
+                padding:12px;
+                border:none;
+                border-radius:10px;
+                outline:none;
+
+                font-size:16px;
+            }
+
+            button{
+                width: 120px;
+                height: 40px;
+                
+                display: block;
+                margin: auto;
+
+                border: none;
+                border-radius: 10px;
+
+                background-color: #00cfff;
+                color: white;
+                
+                font-weight: bold;
+            }
+
+            button:hover{
+                background:#0097a7;
+                transform:scale(1.03);
+            }
+
+            @media(max-width:600px){
+
+                .container{
+                width: 80%;
+                }
+
+            }
+        </style>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet"> 
+    </head>
+
+<script>
+ function login(){
+
+    let user = document.getElementById("Username").value;
+    let pass = document.getElementById("Password").value;
+
+    if(user == "kelompok3" && pass == "456"){
+
+        alert("Login Berhasil");
+        window.open("dashboard.html", "_self");
+
+    }else{
+
+        alert("Username atau Password Salah");
+
+    }
+ }
+</script>
+
+<body>
+    <main>
+        <h1>SIMIBAR SMA ANGKASA JAYA</h1>
+
+        <div class="container">
+            <img src="logo_sekolah.png" class="logo">
+            <h3 style="color:rgb(243, 244, 246)">SIMIBAR SMA ANGKASA JAYA</h3>
+            <p>Sistem Manajemen Inventarisasi Barang SMA Angkasa Jaya</p>
+            <form method="Post">
+                <div class="input-box">
+                    <input type="text" id="Username" placeholder="Username">
+                </div>
+                <div class="input-box" placeholder="Password">
+                    <input type="password" id="Password" placeholder="Password">
+                </div>
+                <button type="button" onclick="login()">LOGIN</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
